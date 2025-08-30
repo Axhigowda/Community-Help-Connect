@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Community Help Connect{% endblock %}
+
+{% block content %}
+<h2>Help Requests</h2>
+{% if requests %}
+    <div class="list-group">
+    {% for req in requests %}
+        <a href="{{ url_for('request_detail', request_id=req.id) }}" class="list-group-item list-group-item-action">
+            <div class="d-flex w-100 justify-content-between">
+                <h5 class="mb-1">{{ req.title }}</h5>
+                <small>{{ req.created_at }}</small>
+            </div>
+            <p class="mb-1">{{ req.description[:150] }}{% if req.description|length > 150 %}...{% endif %}</p>
+            <small>Posted by {{ req.username }}</small>
+        </a>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No help requests found.</p>
+{% endif %}
+{% endblock %}

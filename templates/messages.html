@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <h4>Contacts</h4>
+    <ul class="list-group">
+      {% for c in contacts %}
+        <a href="{{ url_for('messages') }}?user={{ c.id }}" class="list-group-item list-group-item-action {% if chat_with_user and chat_with_user.id == c.id %}active{% endif %}">
+          {{ c.username }}
+          <small class="d-block">{{ c.last_message_at }}</small>
+        </a>
+      {% else %}
+        <li class="list-group-item">No contacts.</li>
+      {% endfor %}
+    </ul>
+
+    <h5 class="mt-4">Send a message</h5>
+    <form method="post" class="mb-3">
+      <div class="mb-2">
+        <input class="form-control" name="receiver" placeholder="Recipient username" required>
+      </div>
+      <div class="mb-2">
+        <textarea class="form-control" name="content" rows="2" placeholder="Your message" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+
+  <div class="col-md-8">
+  {% if chat_with_user %}
+    <h4>Chat with {{ chat_with_user.username }}</h4>
+    <div class="border rounded p-3 mb-3" style="height: 400px; overflow-y: scroll;">
+      {% for m in chat_messages %}
+        <div class="mb-2 {{ 'text-end' if m.sender_id == session['user_id'] else 'text-start' }}">
+          <small><strong>{{ m.sender_username if m.sender_id == session['user_id'] else m.sender_username }}</strong> at {{ m.sent_at }}</small>
+          <p class="mb-1">{{ m.content }}</p>
+        </div>
+      {% else %}
+        <p>No messages yet.</p>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Select a contact to view your conversation.</p>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

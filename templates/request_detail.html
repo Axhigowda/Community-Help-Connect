@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Request Details{% endblock %}
+
+{% block content %}
+<h2>{{ request.title }}</h2>
+<p>Posted by <a href="{{ url_for('profile', username=request.username) }}">{{ request.username }}</a> on {{ request.created_at }}</p>
+<p>{{ request.description }}</p>
+
+{% if logged_in and not user_has_volunteered %}
+<form action="{{ url_for('volunteer', request_id=request.id) }}" method="post" class="my-3">
+    <button type="submit" class="btn btn-success">Volunteer for this Request</button>
+</form>
+{% elif user_has_volunteered %}
+<div class="alert alert-info">You have volunteered for this request. Thank you!</div>
+{% else %}
+<p><a href="{{ url_for('login') }}">Login</a> to volunteer.</p>
+{% endif %}
+
+<h4>Volunteers:</h4>
+<ul>
+    {% for vol in volunteers %}
+        <li>{{ vol.username }}</li>
+    {% else %}
+        <li>No volunteers yet.</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Back to Help Requests</a>
+{% endblock %}

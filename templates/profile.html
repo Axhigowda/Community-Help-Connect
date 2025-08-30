@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>{{ user.username }}'s Profile</h2>
+
+    {% if editable %}
+      <form method="post" class="mb-4">
+        <div class="mb-3">
+          <label for="bio" class="form-label">Bio</label>
+          <textarea class="form-control" id="bio" name="bio" rows="3">{{ user.bio }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label for="contact_info" class="form-label">Contact Info</label>
+          <input class="form-control" type="text" id="contact_info" name="contact_info" value="{{ user.contact_info }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+      </form>
+    {% else %}
+      <p><strong>Bio:</strong> {{ user.bio or 'No bio provided.' }}</p>
+      <p><strong>Contact Info:</strong> {{ user.contact_info or 'No contact info provided.' }}</p>
+    {% endif %}
+
+    <h4>Help Requests Posted</h4>
+    <ul class="list-group mb-3">
+      {% for r in requests_posted %}
+        <li class="list-group-item">
+          <a href="{{ url_for('request_detail', request_id=r.id) }}">{{ r.title }}</a> ({{ r.created_at }})
+        </li>
+      {% else %}
+        <li class="list-group-item">No requests posted.</li>
+      {% endfor %}
+    </ul>
+
+    <h4>Volunteered Requests</h4>
+    <ul class="list-group">
+      {% for r in volunteered_requests %}
+        <li class="list-group-item">
+          <a href="{{ url_for('request_detail', request_id=r.id) }}">{{ r.title }}</a> ({{ r.created_at }})
+        </li>
+      {% else %}
+        <li class="list-group-item">Not volunteering for any requests yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
